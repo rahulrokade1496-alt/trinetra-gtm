@@ -1,0 +1,4 @@
+scenario,accounts,demo_rate_pct,demo_to_pilot_pct,pilot_to_paid_pct,spend_inr,monthly_price_inr,gross_margin_pct
+Conservative,100,8,25,25,100000,15000,75
+Base,100,12,33.33333333333333,50,100000,15000,75
+Upside,100,16,37.5,60,100000,15000,75

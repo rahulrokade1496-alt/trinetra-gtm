@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="TRINETRA fictional B2B SaaS go-to-market case study"><title>TRINETRA | Launch Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0c121b;--paper:#131e2c;--line:#29384b;--ink:#f2f7fd;--muted:#a9bbce;--mint:#76f0cc;--blue:#87afff;--gold:#ffcd85}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 60% 40% at 84% 0,#172c40,transparent),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{width:min(1120px,100% - 40px);margin:auto;padding:24px 0 40px}header{display:flex;justify-content:space-between;gap:12px;padding:0 0 19px;border-bottom:1px solid var(--line);align-items:center}strong.brand{letter-spacing:.18em;color:var(--mint);font-size:14px}.tag,.eyebrow{font:700 11px/1.3 system-ui;letter-spacing:.14em;text-transform:uppercase}.tag{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted)}.hero{padding:53px 0 35px;max-width:810px}.eyebrow{color:var(--mint)}h1{font-size:clamp(38px,7vw,78px);letter-spacing:-.065em;line-height:1.02;margin:10px 0 17px}h1 span{color:var(--mint)}h2,h3,p{margin:0}p{color:var(--muted)}.hero p{max-width:660px;font-size:18px}.nav{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:22px}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#192637;color:var(--ink);padding:8px 13px;border-radius:9px}button:hover{border-color:var(--blue)}button[aria-pressed=true]{background:var(--mint);color:#0b2921;border-color:var(--mint);font-weight:700}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button:disabled{cursor:default;color:var(--mint)}.grid{display:grid;grid-template-columns:1fr 1.38fr;gap:16px}.panel,.metric,.site{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:20px}.panel>p{margin-top:6px}.presets{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px 13px}.inputs label{display:flex;flex-direction:column;color:var(--muted);font-size:13px;gap:4px}input{background:#0d1825;border:1px solid var(--line);border-radius:7px;padding:7px 9px;color:var(--ink);width:100%}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.metric{padding:12px;background:#101a28}.metric b{display:block;color:var(--mint);font-size:clamp(21px,3.1vw,34px);line-height:1.1;letter-spacing:-.045em;overflow-wrap:anywhere}.metric span,.note{font-size:13px;color:var(--muted)}.funnel{display:grid;gap:8px}.step{display:grid;grid-template-columns:102px 1fr 54px;align-items:center;gap:8px;color:var(--muted);font-size:13px}.step strong{text-align:right;color:var(--ink)}.track{height:8px;background:#28384a;border-radius:99px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,var(--blue),var(--mint));border-radius:99px}.note{margin-top:15px}.error{color:var(--gold);min-height:23px;margin-top:6px}.sitelist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.site p{margin:8px 0}.site b{color:var(--gold)}.memo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.memo p{margin-top:7px}footer{border-top:1px solid var(--line);margin-top:28px;padding-top:15px;color:var(--muted);font-size:13px}a{color:var(--blue)}@media(max-width:740px){.grid,.sitelist,.memo{grid-template-columns:1fr}.hero{padding:35px 0 25px}main{width:calc(100% - 28px)}.panel{padding:15px}}@media(max-width:350px){.inputs,.metrics{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><strong class="brand">TRINETRA / LAUNCH LAB</strong><span class="tag">Portfolio prototype</span></header>
+<section class="hero"><div class="eyebrow">B2B SaaS / Go-to-market case study</div><h1>Get from first demo to <span>repeatable adoption.</span></h1><p>A launch plan and decision model for multi-site teams that need to turn low product usage into follow-ups with an owner and a due date.</p></section>
+<nav class="nav" aria-label="Dashboard views"><button aria-pressed="true" data-view="launch">Launch economics</button><button aria-pressed="false" data-view="adoption">Site adoption</button><button aria-pressed="false" data-view="plan">90-day plan</button></nav>
+<section id="launch"><div class="grid"><section class="panel"><div class="eyebrow">01 / Assumptions</div><h2>Build a scenario</h2><p>Choose a starting point, then change a variable.</p><div class="presets" aria-label="Scenario presets"><button data-scenario="conservative">Conservative</button><button data-scenario="base">Base case</button><button data-scenario="upside">Upside</button></div><div class="inputs" id="inputs"></div><p class="error" id="error" role="status"></p><p class="note">One-time pilot fees and fully loaded acquisition costs are excluded.</p></section>
+<section class="panel" aria-label="Modeled results"><div class="eyebrow">02 / Forecast</div><h2>Launch economics</h2><p>Expected values, not actual revenue or customers.</p><div id="results" aria-live="polite"><div class="metrics" id="metrics"></div><div class="funnel" id="funnel"></div></div><p class="note">The bars show each stage as a share of named target accounts. Expected accounts may be fractional.</p></section></div></section>
+<section id="adoption" hidden><div class="panel"><div class="eyebrow">After the sale</div><h2>Weekly adoption review</h2><p>Three fictional sites. Review why usage missed target; missing counts are flagged separately from zero usage.</p><div class="sitelist" id="sites"></div></div></section>
+<section id="plan" hidden><div class="memo">
+<div class="panel"><div class="eyebrow">Days 1–30</div><h3>Validate the problem</h3><p>Interview eight operations leads. Proceed if five describe recurring pain and two agree to discuss a pilot.</p></div>
+<div class="panel"><div class="eyebrow">Days 31–60</div><h3>Activate pilots</h3><p>Start up to four pilots. Require a baseline, named owners and first review by day seven. Aim for 80% site reporting by week three.</p></div>
+<div class="panel"><div class="eyebrow">Days 61–90</div><h3>Earn the right to scale</h3><p>Look for one signed subscription and 70% on-time closure of due follow-ups before adding acquisition spend.</p></div></div></section>
+<footer>Synthetic data and unvalidated assumptions. No customer or patient data. · <a href="docs/strategy.md">GTM strategy memo</a> · <a href="docs/interview.md">Interview walkthrough</a></footer>
+<noscript>Enable JavaScript to run the scenario model.</noscript>
+</main><script src="model.js"></script><script>
+const {presets,forecast,shortfall}=Trinetra;
+const by=id=>document.getElementById(id);
+const format=new Intl.NumberFormat('en-IN',{maximumFractionDigits:2});
+const currency=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+const fields={accounts:['Target accounts',1000000,1],demoRate:['Accounts → demos (%)',100,'any'],pilotRate:['Demos → pilots (%)',100,'any'],paidRate:['Pilots → paid (%)',100,'any'],spend:['Campaign spend (₹)',1000000000,1],price:['Monthly price (₹)',100000000,1],margin:['Gross margin (%)',100,'any']};
+const boxes={};
+for(const [key,[label,max,step]] of Object.entries(fields)){
+ const l=document.createElement('label');l.textContent=label;
+ const n=document.createElement('input');n.type='number';n.min=0;n.max=max;n.step=step;n.required=true;n.id=key;n.addEventListener('input',()=>{setScenario(null);render();});l.append(n);by('inputs').append(l);boxes[key]=n;
+}
+function setScenario(key){for(const b of document.querySelectorAll('[data-scenario]'))b.setAttribute('aria-pressed',String(b.dataset.scenario===key));}
+function use(key){for(const [name,field] of Object.entries(boxes))field.value=presets[key][name];setScenario(key);render();}
+for(const button of document.querySelectorAll('[data-scenario]'))button.addEventListener('click',()=>use(button.dataset.scenario));
+function render(){
+ const invalid=Object.values(boxes).find(el=>!el.validity.valid);
+ const out=by('results');
+ if(invalid){by('error').textContent='Enter a valid value for '+fields[invalid.id][0]+'.';out.hidden=true;return}
+ by('error').textContent='';out.hidden=false;
+ const x=Object.fromEntries(Object.entries(boxes).map(([k,el])=>[k,el.valueAsNumber]));const r=forecast(x);
+ const inr=a=>a===null?'—':currency.format(a);
+ const m=[['Monthly recurring revenue',inr(r.mrr)],['Annualized run-rate',inr(r.arr)],['Modeled CAC',inr(r.cac)],['CAC payback',r.payback===null?'—':format.format(r.payback)+' mo']];
+ by('metrics').innerHTML=m.map(([label,val])=>'<div class="metric"><b>'+val+'</b><span>'+label+'</span></div>').join('');
+ by('funnel').innerHTML=[['Target accounts',x.accounts],['Qualified demos',r.demos],['Pilots',r.pilots],['Paid accounts',r.paid]].map(([label,n])=>'<div class="step"><span>'+label+'</span><div class="track" aria-hidden="true"><div class="bar" style="width:'+(x.accounts?100*n/x.accounts:0)+'%"></div></div><strong>'+format.format(n)+'</strong></div>').join('');
+}
+for(const button of document.querySelectorAll('[data-view]'))button.addEventListener('click',()=>{for(const b of document.querySelectorAll('[data-view]')){const selected=b===button;b.setAttribute('aria-pressed',String(selected));by(b.dataset.view).hidden=!selected;}});
+const samples=[
+ ['Harbor Lab',55,100,'Site lead','Confirm whether eligible volume fell before assigning refresher training.'],
+ ['Cedar Diagnostics',40,80,'Training lead','Check whether the evening shift completed onboarding.'],
+ ['Northpoint Lab',null,60,'Operations lead','Request the missing report before judging site performance.']
+];
+for(const [i,[name,actual,target,owner,action]] of samples.entries()){
+ const key='trinetra-reviewed-'+i;
+ const site=document.createElement('article');site.className='site';
+ site.innerHTML='<h3>'+name+'</h3><p><b>'+(actual===null?'Missing report':format.format(shortfall(actual,target))+'% below target')+'</b><br>'+(actual===null?'—':actual)+' actual / '+target+' target</p><p>'+action+'</p><p>Owner: '+owner+' · Review within 7 days</p>';
+ const button=document.createElement('button');
+ function reviewed(){button.textContent='Reviewed';button.disabled=true;}
+ button.textContent='Mark reviewed';
+ try{if(localStorage.getItem(key)==='1')reviewed();}catch{}
+ button.addEventListener('click',()=>{try{localStorage.setItem(key,'1');}catch{}reviewed();});
+ site.append(button);by('sites').append(site);
+}
+use('base');
+</script></body></html>

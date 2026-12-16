@@ -1,0 +1,10 @@
+const test=require('node:test'), assert=require('node:assert/strict');
+const {presets,forecast,shortfall}=require('../model.js');
+const close=(value,expected)=>assert.ok(Math.abs(value-expected)<1e-8,`${value} != ${expected}`);
+test('base funnel and economics',()=>{const x=forecast(presets.base);for(const [field,n] of Object.entries({demos:12,pilots:4,paid:2,mrr:30000,arr:360000,cac:50000,payback:40/9}))close(x[field],n);});
+test('halving pilot conversion doubles payback',()=>{const x=forecast({...presets.base,paidRate:25});close(x.paid,1);close(x.payback,80/9);});
+test('zero conversion makes payback and CAC unavailable',()=>{const x=forecast({...presets.base,paidRate:0});assert.equal(x.arr,0);assert.equal(x.cac,null);assert.equal(x.payback,null);});
+test('zero margin cannot produce payback',()=>assert.equal(forecast({...presets.base,margin:0}).payback,null));
+test('negative or invalid input is rejected',()=>{assert.throws(()=>forecast({...presets.base,margin:101}));assert.throws(()=>forecast({...presets.base,spend:NaN}));assert.throws(()=>forecast({...presets.base,price:-1}));});
+test('missing data is distinct from zero actual usage',()=>{assert.equal(shortfall(null,100),null);assert.equal(shortfall(0,100),100);assert.equal(shortfall(55,100),45);assert.equal(shortfall(55,0),null);});
+test('scenarios go in increasing order',()=>{assert.ok(forecast(presets.conservative).arr<forecast(presets.base).arr);assert.ok(forecast(presets.base).arr<forecast(presets.upside).arr);});
